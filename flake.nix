@@ -16,13 +16,13 @@
     };
   };
   outputs =
-    {
-      self,
-      nixpkgs,
-      rust-overlay,
-      flake-utils,
-      naersk,
-      wild,
+    { self
+    , nixpkgs
+    , rust-overlay
+    , flake-utils
+    , naersk
+    , wild
+    ,
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
@@ -45,7 +45,7 @@
         nativeBuildInputs = with pkgs; [
           sqlite
           pkg-config
-          openssl_3
+          openssl
         ];
       in
       {
@@ -53,8 +53,8 @@
           reviewqueue-bin = naersk'.buildPackage {
             src = ./.;
             inherit nativeBuildInputs;
-            buildInputs = [ pkgs.openssl_3 ];
-            PKG_CONFIG_PATH = "${pkgs.openssl_3.dev}/lib/pkgconfig";
+            buildInputs = [ pkgs.openssl ];
+            PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
             LD_LIBRARY_PATH = "'$LD_LIBRARY_PATH:${lib.makeLibraryPath nativeBuildInputs}";
           };
           default = pkgs.stdenv.mkDerivation {
