@@ -230,15 +230,24 @@ impl FromRequestParts<Arc<AppState>> for ExtractLoginContext {
             current_username: Mutex::new(current_username),
             base_username: user.login,
 
-            repos: vec![RepoInfo {
-                repo: Repo {
-                    owner: "rust-lang".to_string(),
-                    name: "rust".to_string(),
+            repos: vec![
+                RepoInfo {
+                    repo: Repo {
+                        owner: "rust-lang".to_string(),
+                        name: "rust".to_string(),
+                    },
+                    bors_queue_url: Some(
+                        Url::parse("https://bors.rust-lang.org/api/queue/rust").unwrap(),
+                    ),
                 },
-                bors_queue_url: Some(
-                    Url::parse("https://bors.rust-lang.org/api/queue/rust").unwrap(),
-                ),
-            }],
+                RepoInfo {
+                    repo: Repo {
+                        owner: "rust-lang".to_string(),
+                        name: "rust-clippy".to_string(),
+                    },
+                    bors_queue_url: None,
+                },
+            ],
             state: state.clone(),
         }))))
     }
